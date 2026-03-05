@@ -1,0 +1,8 @@
+# user directories leak environment info
+/home/[[:word:]\.\\/ ]*
+/Users/user/[[:word:]\.\\/ ]*
+
+# remove common import strings
+github[[:word:]\.\\/ ]*
+google[[:word:]\.\\/ ]*
+golang[[:word:]\.\\/ ]*

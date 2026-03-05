@@ -1,0 +1,31 @@
+version: "2"
+
+services:
+
+    mpfd:
+        build: .
+        restart: always
+        environment:
+            - MEATPISTOL_PATH=/go/src/github.com/sfdcsec/meatpistol
+            - MEATPISTOL_MODS=/go/src/github.com/sfdcsec/meatpistol/modules
+            - DATABASE_URL=postgres://mpfd:runthemeat@db:5432/mpdb?sslmode=disable
+        ports:
+            - 8443:8443
+        depends_on:
+            - db
+        tty: true
+
+    db:
+        image: postgres:9.6.3-alpine
+        restart: always
+        environment:
+            - POSTGRES_USER=mpfd
+            - POSTGRES_PASSWORD=runthemeat
+            - POSTGRES_DB=mpdb
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        ports:
+            - "127.0.0.1:5432:5432"
+
+volumes:
+    db_data: {}

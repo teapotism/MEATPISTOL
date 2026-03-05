@@ -1,0 +1,11 @@
+[Unit]
+Description=meatproxy
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/home/ec2-user/run.sh
+
+[Install]
+WantedBy=multi-user.target

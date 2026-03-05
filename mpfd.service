@@ -1,0 +1,17 @@
+[Unit]
+Description=Meatpistol Framework Daemon (mpfd)
+After=syslog.target network.target
+
+[Service]
+User=ec2-user
+Type=simple
+Restart=always
+ExecStart=/home/ec2-user/src/github.com/sfdcsec/meatpistol/cmd/mpfd/mpfd
+WorkingDirectory=/home/ec2-user/src/github.com/sfdcsec/meatpistol/
+Environment=PATH=$PATH
+Environment=GOPATH=$GOPATH
+Environment=MEATPISTOL_PATH=$GOPATH/src/github.com/sfdcsec/meatpistol
+
+[Install]
+Alias=mpfd
+WantedBy=default.target

@@ -1,0 +1,19 @@
+mpfd:
+    debug: true
+
+slack:
+    channel_name: meatpistol
+    credential_file: slack.json
+
+google:
+    folder: <YourFolderID>
+    credential_file: google.json
+
+amazon:
+    instance_type: t2.nano
+    instance_image: c2_proxy
+    instance_group: <YourSecurityGroup>
+    credential_file: amazon.json
+
+images:
+    c2_proxy: ami-e72f7d87
